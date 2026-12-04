@@ -38,7 +38,6 @@ the text spacing bookmarklet or extensions used in WCAG testing.
 - [The global (public API)](#the-global-public-api)
 - [Known limitations](#known-limitations)
 - [Support](#support)
-- [Development](#development)
 
 ## Installation
 
