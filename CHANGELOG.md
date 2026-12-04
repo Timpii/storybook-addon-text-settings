@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+Minor release just to test release pipeline. Cleaned up README a bit.
+
 ## 1.0.0
 
 First release. The shape of the `textSettings` global follows semantic

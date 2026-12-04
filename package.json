@@ -1,6 +1,6 @@
 {
   "name": "storybook-addon-text-settings",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check stories with larger text and WCAG text spacing",
   "keywords": [
     "storybook-addon",
