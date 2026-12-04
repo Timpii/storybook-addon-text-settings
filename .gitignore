@@ -1,0 +1,7 @@
+node_modules/
+dist/
+storybook-static/
+__screenshots__/
+.vitest-attachments/
+*.log
+.DS_Store
