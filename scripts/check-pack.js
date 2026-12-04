@@ -34,7 +34,9 @@ const entries = Array.isArray(packs) ? packs : Object.values(packs);
 if (entries.length !== 1 || !Array.isArray(entries[0]?.files)) {
   throw new Error('Unexpected output from npm pack --dry-run --json');
 }
-const packed = new Set(entries[0].files.map(({ path }) => path));
+/** @type {{ path: string }[]} */
+const files = entries[0].files;
+const packed = new Set(files.map(({ path }) => path));
 
 const extra = [...packed].filter((path) => !expected.has(path)).sort();
 const missing = [...expected].filter((path) => !packed.has(path)).sort();
