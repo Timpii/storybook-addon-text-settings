@@ -38,7 +38,6 @@ the text spacing bookmarklet or extensions used in WCAG testing.
 - [The global (public API)](#the-global-public-api)
 - [Known limitations](#known-limitations)
 - [Support](#support)
-- [Development](#development)
 
 ## Installation
 
@@ -249,59 +248,6 @@ with a new major version.
 ## Support
 
 Please open an issue with a minimal reproduction (<https://storybook.new>).
-
-## Development
-
-Needs Node 26 or later and npm.
-
-```sh
-npm ci
-
-# Once, for the browser tests
-npx playwright install chromium firefox webkit
-
-# Once: refuse commits that add a secret (.githooks/pre-commit)
-npm run hooks
-
-# Dev Storybook, loads the addon from src/
-npm run storybook
-
-# Unit tests (node --test)
-npm test
-
-# Every story's play function, in Chromium, Firefox and WebKit
-npm run test:stories
-
-# Builds Storybook: every story again, settings from a link, the toolbar, axe
-# and a keyboard-only walk on the popover
-npm run test:e2e
-
-# The three test runs above
-npm run test:all
-
-# By hand: hot reload keeps one set of listeners and timers (starts the dev
-# server, edits and restores src/)
-npm run check:hmr
-
-# Lint, unused code, secrets, types, test:all, build, import and package
-# contents checks
-npm run check
-```
-
-WebKit needs system libraries; on Linux
-`sudo npx playwright install-deps webkit` installs them.
-
-Releases: the first version (1.0.0) goes out by hand, because npm can only trust
-the release workflow once the package exists. Update `version` and
-`CHANGELOG.md`, `npm run check` (builds `dist`), smoke test with
-`TEXT_SETTINGS_DIST=1 npm run storybook`, `npm run release` (two-factor), then
-tag `v1.0.0` and cancel the release run the tag starts. Use `npm run release`,
-not a bare `npm publish`: `.npmrc` switches lifecycle scripts off, so nothing
-else rebuilds `dist` before it is packed. Every later version is staged on npm
-by the release workflow from a signed tag and approved there with two-factor
-authentication; see _Releases_ in `CONTRIBUTING.md`. Don't run `npm run release`
-for those: the version would be public before the workflow stages it, and the
-workflow would fail.
 
 ## License
 
