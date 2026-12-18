@@ -8,5 +8,5 @@
   },
   "gitignore": true,
   "globs": ["**/*.md"],
-  "ignores": [".claude/**"]
+  "ignores": [".claude/**", ".git/**"]
 }
